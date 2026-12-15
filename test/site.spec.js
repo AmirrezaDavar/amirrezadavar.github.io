@@ -68,11 +68,11 @@ test("tablet navigation and demo playback", async ({ page }) => {
   await toggle.click();
   await expect(page.getByRole("navigation").getByRole("link", { name: "Contact", exact: true })).toBeVisible();
   await toggle.click();
-  await page.locator("video").evaluate(async (video) => {
+  await page.locator(".demo-figure video").evaluate(async (video) => {
     video.muted = true;
     await video.play();
   });
-  await expect.poll(() => page.locator("video").evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator(".demo-figure video").evaluate((video) => video.currentTime)).toBeGreaterThan(0);
 });
 
 test("Selected shows exactly ChicGrasp and the review; All restores every entry", async ({ page }) => {

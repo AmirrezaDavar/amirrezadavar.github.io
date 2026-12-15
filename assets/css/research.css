@@ -254,19 +254,21 @@ html[data-theme="dark"] .company-logo { filter: invert(1); }
 @media (max-width: 600px) {
   .news-scroll { max-height: 22rem; }
 }
-/* Publications: a wider preview column, and looping video previews for entries listed in _data/publication_media.yml. */
+/* Publication browser (homepage and Publications page): a wider preview column, and looping video previews for
+   entries listed in _data/publication_media.yml. Elsewhere (CV, project pages) the entry keeps its figure. */
+.preview-video { display: none; position: relative; line-height: 0; }
+[data-publications] .preview-video { display: block; }
+[data-publications] .publications ol.bibliography li .publication-thumbnail--video > img.preview { display: none; }
 @media (min-width: 576px) {
-  .publications .publication-entry > .publication-thumbnail { flex: 0 0 32%; max-width: 32%; }
-  .publications .publication-entry > .publication-thumbnail + div { flex: 0 0 68%; max-width: 68%; }
+  [data-publications] .publication-entry > .publication-thumbnail { flex: 0 0 32%; max-width: 32%; }
+  [data-publications] .publication-entry > .publication-thumbnail + div { flex: 0 0 68%; max-width: 68%; }
 }
-.venue-label { width: fit-content; padding: 2px 9px; }
-.preview-video { position: relative; line-height: 0; }
+[data-publications] .venue-label { width: fit-content; padding: 2px 9px; }
 .publications ol.bibliography li .preview-video video.preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #14181e; border-radius: 6px; }
 .preview-video-note { position: absolute; left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 3px; background: #14181e; color: #fff; font-size: .66rem; line-height: 1.3; font-weight: 400; }
 .preview-video-toggle { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #14181e; color: #fff; font-size: .7rem; line-height: 1; }
 .preview-video-toggle[hidden] { display: none; }
 .preview-video-toggle:focus-visible { outline: 3px solid var(--global-theme-color); outline-offset: 2px; }
 @media (max-width: 575px) {
-  .publication-thumbnail.publication-thumbnail--video { display: block; padding: 0 0 14px; }
+  [data-publications] .publication-thumbnail.publication-thumbnail--video { display: block; padding: 0 0 14px; }
 }
-

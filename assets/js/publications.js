@@ -32,7 +32,7 @@ document.querySelectorAll('[data-publications]').forEach((browser) => {
 });
 
 // Preview videos play only while on screen. The button pauses them, and visitors who ask for reduced motion start paused.
-document.querySelectorAll('[data-preview-video]').forEach((wrapper) => {
+document.querySelectorAll('[data-publications] [data-preview-video]').forEach((wrapper) => {
   const video = wrapper.querySelector('video');
   const toggle = wrapper.querySelector('.preview-video-toggle');
   const icon = toggle.querySelector('i');

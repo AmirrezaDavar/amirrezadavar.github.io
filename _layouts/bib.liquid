@@ -29,7 +29,8 @@
           <i class="fa-solid fa-pause" aria-hidden="true"></i>
         </button>
       </div>
-    {% elsif entry.preview %}
+    {% endif %}
+    {% if entry.preview %}
       <img
         src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
         alt="Figure from {{ entry.title | escape }}"
