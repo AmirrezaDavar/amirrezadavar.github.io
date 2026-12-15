@@ -22,7 +22,8 @@ Reviewed on 2026-09-24. These editorial notes are excluded from the deployed web
 
 ## News and media
 
-- News dates are the three journal publication dates confirmed above. No personal milestones or acceptance claims were invented.
+- News dates for the three publication items are the journal publication dates confirmed above. No personal milestones or acceptance claims were invented.
+- Berkshire Grey news item, added 2026-12-14: user-provided. The position title “Robot Learning R&D Co-op” and the description of the work follow the job posting the user supplied (“Spring 2027 Robot Learning R&D Co-op”); the January 2027 start follows the user's offer letter. The user named Dr. Andreas Hofmann as the person they will work with and supplied his [MIT page](https://people.csail.mit.edu/hofma/Index.htm) as the link.
 - Existing MP4 and publication JPG files are preserved unchanged.
 - `assets/img/chicgrasp-still.jpg` and `assets/img/simulation-still.jpg` are preview frames extracted from the original videos. They are used on project pages, not as the homepage portrait.
 - No private repository content is published. The original broken link to a private simulation repository has been replaced with a working contact link.
