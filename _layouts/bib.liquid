@@ -1,11 +1,35 @@
 ---
 ---
+{% assign media = site.data.publication_media[entry.key] %}
 <div class="row publication-entry" data-selected="{% if entry.selected == 'true' %}true{% else %}false{% endif %}">
-  <div class="col-sm-2 publication-thumbnail">
+  <div class="col-sm-2 publication-thumbnail{% if media.video %} publication-thumbnail--video{% endif %}">
     {% if entry.abbr -%}
       <span class="venue-label">{{ entry.abbr }}</span>
     {%- endif %}
-    {% if entry.preview %}
+    {% if media.video %}
+      <div class="preview-video" data-preview-video>
+        <video
+          class="preview"
+          poster="{{ media.poster | prepend: '/assets/img/publication_preview/' | relative_url }}"
+          width="960"
+          height="540"
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          aria-label="Video from {{ entry.title | escape }}"
+        >
+          <source src="{{ media.video | prepend: '/assets/video/' | relative_url }}" type="video/mp4">
+        </video>
+        {% if media.note -%}
+          <span class="preview-video-note">{{ media.note }}</span>
+        {%- endif %}
+        <button type="button" class="preview-video-toggle" aria-label="Pause video" hidden>
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
+      </div>
+    {% elsif entry.preview %}
       <img
         src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
         alt="Figure from {{ entry.title | escape }}"

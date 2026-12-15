@@ -30,3 +30,32 @@ document.querySelectorAll('[data-publications]').forEach((browser) => {
   filters.hidden = false;
   applyFilter(new URLSearchParams(window.location.search).get('filter') === 'all' ? 'all' : 'selected');
 });
+
+// Preview videos play only while on screen. The button pauses them, and visitors who ask for reduced motion start paused.
+document.querySelectorAll('[data-preview-video]').forEach((wrapper) => {
+  const video = wrapper.querySelector('video');
+  const toggle = wrapper.querySelector('.preview-video-toggle');
+  const icon = toggle.querySelector('i');
+  let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let onScreen = false;
+
+  function update() {
+    if (wanted && onScreen) video.play().catch(() => {});
+    else video.pause();
+    toggle.setAttribute('aria-label', wanted ? 'Pause video' : 'Play video');
+    icon.className = wanted ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+  }
+
+  video.controls = false;
+  video.muted = true;
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    wanted = !wanted;
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(wrapper);
+  update();
+});
