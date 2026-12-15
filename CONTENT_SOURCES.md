@@ -24,6 +24,7 @@ Reviewed on 2026-09-24. These editorial notes are excluded from the deployed web
 
 - News dates for the three publication items are the journal publication dates confirmed above. No personal milestones or acceptance claims were invented.
 - Berkshire Grey news item, added 2026-12-14: user-provided. The position title “Robot Learning R&D Co-op” and the description of the work follow the job posting the user supplied (“Spring 2027 Robot Learning R&D Co-op”); the January 2027 start follows the user's offer letter. The user named Dr. Andreas Hofmann as the person they will work with and supplied his [MIT page](https://people.csail.mit.edu/hofma/Index.htm) as the link.
+- Master's thesis defense news item, added 2026-12-14: the thesis title, department, and defense date (July 16, 2025) follow the title slide of the user's oral-defense presentation; the user confirmed the date. No link is given because the published thesis record was not located.
 - Berkshire Grey logo: the “BG” mark, downloaded unchanged from the [company website](https://www.berkshiregrey.com/), [official SVG asset](https://www.berkshiregrey.com/wp-content/uploads/2026/02/BG-Only-Black.svg). Saved as `assets/img/berkshire-grey.svg`; dark mode shows it inverted through CSS.
 - At the user's request, following a reference homepage they supplied, news dates are coloured teal and the homepage news list scrolls inside a fixed-height box.
 - Existing MP4 and publication JPG files are preserved unchanged.
