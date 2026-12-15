@@ -239,3 +239,18 @@ body.fixed-top-nav { padding-top: 54px; }
   .experience-dates { font-size: .9rem; }
   .experience-logo { margin-top: 0; }
 }
+/* News: coloured dates, inline company logo, and a scrollable list on the homepage. */
+:root { --news-date-color: #0f766e; }
+html[data-theme="dark"] { --news-date-color: #6fd6c4; }
+.news th { color: var(--news-date-color); }
+.company-affiliation { white-space: nowrap; }
+.company-logo { width: auto; height: 18px; vertical-align: -3px; margin-right: 5px; }
+html[data-theme="dark"] .company-logo { filter: invert(1); }
+.news-scroll { max-height: 14rem; overflow-y: auto; padding-right: 14px; scrollbar-width: thin; scrollbar-color: var(--global-text-color-light) transparent; }
+.news-scroll:focus-visible { outline: 3px solid var(--global-theme-color); outline-offset: 5px; }
+.news-scroll .table { margin-bottom: 0; }
+/* Fade at the bottom edge while more news is below; it rests on empty space at the end of the list. */
+.news-scroll::after { content: ""; display: block; position: sticky; bottom: 0; height: 28px; background: linear-gradient(to bottom, transparent, var(--global-bg-color)); pointer-events: none; }
+@media (max-width: 600px) {
+  .news-scroll { max-height: 22rem; }
+}

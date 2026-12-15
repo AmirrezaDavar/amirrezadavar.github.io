@@ -32,7 +32,7 @@ latest_posts:
 
 <section class="academic-section" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
-  {% include news.liquid %}
+  <div class="news-scroll" tabindex="0" role="group" aria-labelledby="news-heading">{% include news.liquid %}</div>
 </section>
 
 <section class="academic-section" aria-labelledby="papers-heading">
