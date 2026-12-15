@@ -260,13 +260,16 @@ html[data-theme="dark"] .company-logo { filter: invert(1); }
 [data-publications] .preview-video { display: block; }
 [data-publications] .publications ol.bibliography li .publication-thumbnail--video > img.preview { display: none; }
 @media (min-width: 576px) {
-  [data-publications] .publication-entry > .publication-thumbnail { flex: 0 0 32%; max-width: 32%; }
-  [data-publications] .publication-entry > .publication-thumbnail + div { flex: 0 0 68%; max-width: 68%; }
+  [data-publications] .publication-entry > .publication-thumbnail { flex: 0 0 42%; max-width: 42%; }
+  [data-publications] .publication-entry > .publication-thumbnail + div { flex: 0 0 58%; max-width: 58%; }
 }
 [data-publications] .venue-label { width: fit-content; padding: 2px 9px; }
-.publications ol.bibliography li .preview-video video.preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #14181e; border-radius: 6px; }
-.preview-video-note { position: absolute; left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 3px; background: #14181e; color: #fff; font-size: .66rem; line-height: 1.3; font-weight: 400; }
-.preview-video-toggle { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #14181e; color: #fff; font-size: .7rem; line-height: 1; }
+[data-publications] .publications ol.bibliography li img.preview { aspect-ratio: 16 / 9; object-fit: contain; }
+.publications ol.bibliography li .preview-video video.preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #14181e; border-radius: 6px; cursor: pointer; }
+.preview-video-note { display: block; margin-top: 6px; color: var(--global-text-color-light); font-size: .74rem; line-height: 1.4; font-weight: 400; }
+/* The pause button stays out of the footage: it shows on hover, on keyboard focus, and while paused. Clicking the video also toggles it. */
+.preview-video-toggle { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #14181e; color: #fff; font-size: .7rem; line-height: 1; opacity: 0; transition: opacity .15s; }
+.preview-video:hover .preview-video-toggle, .preview-video-toggle:focus-visible, .preview-video[data-paused] .preview-video-toggle { opacity: 1; }
 .preview-video-toggle[hidden] { display: none; }
 .preview-video-toggle:focus-visible { outline: 3px solid var(--global-theme-color); outline-offset: 2px; }
 @media (max-width: 575px) {

@@ -1,6 +1,6 @@
 # Video previews for publication entries, keyed by BibTeX key.
 # video: file in assets/video/; poster: still in assets/img/publication_preview/; note: short label shown on the video.
 davar2026chicgrasp:
-  video: chicgrasp-rollout.mp4
-  poster: chicgrasp-rollout.jpg
-  note: Diffusion policy rollout · 3× speed
+  video: chicgrasp-rollouts.mp4
+  poster: chicgrasp-rollouts.jpg
+  note: "Real-robot rollouts · dots: offline policy samples"

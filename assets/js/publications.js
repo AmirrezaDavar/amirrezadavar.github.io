@@ -44,15 +44,16 @@ document.querySelectorAll('[data-publications] [data-preview-video]').forEach((w
     else video.pause();
     toggle.setAttribute('aria-label', wanted ? 'Pause video' : 'Play video');
     icon.className = wanted ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+    wrapper.toggleAttribute('data-paused', !wanted);
   }
 
   video.controls = false;
   video.muted = true;
   toggle.hidden = false;
-  toggle.addEventListener('click', () => {
+  [toggle, video].forEach((control) => control.addEventListener('click', () => {
     wanted = !wanted;
     update();
-  });
+  }));
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     update();
